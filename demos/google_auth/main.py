@@ -32,7 +32,7 @@ define(
 class BaseHandler(tornado.web.RequestHandler):
     def get_current_user(self):
         user_cookie = self.get_signed_cookie("googledemo_user")
-        if user_cookie:
+        if user_cookie is not None:
             return json.loads(user_cookie)
         return None
 
