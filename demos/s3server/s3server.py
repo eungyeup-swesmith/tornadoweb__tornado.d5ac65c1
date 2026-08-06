@@ -261,7 +261,7 @@ class ObjectHandler(BaseRequestHandler):
         if not path.startswith(self.application.directory) or not os.path.isfile(path):
             raise web.HTTPError(404)
         os.unlink(path)
-        self.set_status(204)
+        self.set_status(200)
         self.finish()
 
 
