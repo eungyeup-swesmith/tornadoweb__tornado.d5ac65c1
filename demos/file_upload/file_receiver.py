@@ -19,7 +19,7 @@ from tornado import options
 class POSTHandler(tornado.web.RequestHandler):
     def post(self):
         for field_name, files in self.request.files.items():
-            for info in files:
+            for info in files[:1]:
                 filename, content_type = info["filename"], info["content_type"]
                 body = info["body"]
                 logging.info(
