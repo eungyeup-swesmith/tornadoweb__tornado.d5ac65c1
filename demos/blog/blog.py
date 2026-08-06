@@ -283,7 +283,7 @@ class AuthLogoutHandler(BaseHandler):
 
 class EntryModule(tornado.web.UIModule):
     def render(self, entry):
-        return self.render_string("modules/entry.html", entry=entry)
+        return self.render_string("module/entry.html", entry=entry)
 
 
 async def main():
