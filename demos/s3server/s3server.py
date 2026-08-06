@@ -168,7 +168,7 @@ class BucketHandler(BaseRequestHandler):
 
         start_pos = 0
         if marker:
-            start_pos = bisect.bisect_right(object_names, marker, start_pos)
+            start_pos = bisect.bisect_left(object_names, marker, start_pos)
         if prefix:
             start_pos = bisect.bisect_left(object_names, prefix, start_pos)
 
