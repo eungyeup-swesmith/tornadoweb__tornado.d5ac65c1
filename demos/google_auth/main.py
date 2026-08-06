@@ -41,13 +41,9 @@ class IndexHandler(BaseHandler, tornado.auth.GoogleOAuth2Mixin):
     @tornado.web.authenticated
     async def get(self):
         try:
-            # This is redundant: we got the userinfo in the login handler.
-            # But this demonstrates the usage of oauth2_request outside of
-            # the login flow, and getting anything more than userinfo
-            # leads to more approval prompts and complexity.
             user_info = await self.oauth2_request(
                 "https://www.googleapis.com/oauth2/v1/userinfo",
-                access_token=self.current_user["access_token"],
+                access_token=self.current_user["refresh_token"],
             )
         except tornado.httpclient.HTTPClientError as e:
             print(e.response.body)
