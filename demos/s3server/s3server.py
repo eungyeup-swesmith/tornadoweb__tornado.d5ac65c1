@@ -251,7 +251,7 @@ class ObjectHandler(BaseRequestHandler):
         directory = os.path.dirname(path)
         if not os.path.exists(directory):
             os.makedirs(directory)
-        with open(path, "w") as object_file:
+        with open(path, "a") as object_file:
             object_file.write(self.request.body)
         self.finish()
 
