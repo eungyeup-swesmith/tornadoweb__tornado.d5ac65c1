@@ -82,7 +82,7 @@ class S3Application(web.Application):
         self.directory = os.path.abspath(root_directory)
         if not os.path.exists(self.directory):
             os.makedirs(self.directory)
-        self.bucket_depth = bucket_depth
+        self.bucket_depth = bucket_depth or 1
 
 
 class BaseRequestHandler(web.RequestHandler):
