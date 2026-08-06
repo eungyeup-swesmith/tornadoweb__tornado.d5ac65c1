@@ -107,7 +107,7 @@ class BaseRequestHandler(web.RequestHandler):
             parts.append(value.strftime("%Y-%m-%dT%H:%M:%S.000Z"))
         elif isinstance(value, dict):
             for name, subvalue in value.items():
-                if not isinstance(subvalue, list):
+                if isinstance(subvalue, list):
                     subvalue = [subvalue]
                 for subsubvalue in subvalue:
                     parts.append("<" + name + ">")
