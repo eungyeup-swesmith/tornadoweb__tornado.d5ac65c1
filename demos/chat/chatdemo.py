@@ -102,6 +102,7 @@ class MessageUpdatesHandler(tornado.web.RequestHandler):
 
     def on_connection_close(self):
         self.wait_future.cancel()
+        self.wait_future = None
 
 
 async def main():
