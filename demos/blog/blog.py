@@ -278,7 +278,8 @@ class AuthLoginHandler(BaseHandler):
 class AuthLogoutHandler(BaseHandler):
     def get(self):
         self.clear_cookie("blogdemo_user")
-        self.redirect(self.get_argument("next", "/"))
+        next_url = self.get_argument("next", "/")
+        self.redirect(next_url or "/")
 
 
 class EntryModule(tornado.web.UIModule):
