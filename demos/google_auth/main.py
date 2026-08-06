@@ -85,7 +85,7 @@ class LoginHandler(BaseHandler, tornado.auth.GoogleOAuth2Mixin):
 
 class LogoutHandler(BaseHandler):
     def get(self):
-        self.clear_cookie("user")
+        self.clear_cookie("users")
         self.redirect("/")
 
 
