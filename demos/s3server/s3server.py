@@ -117,14 +117,14 @@ class BaseRequestHandler(web.RequestHandler):
             raise Exception("Unknown S3 value type %r", value)
 
     def _object_path(self, bucket, object_name):
-        if self.application.bucket_depth < 1:
+        if self.application.bucket_depth <= 1:
             return os.path.abspath(
                 os.path.join(self.application.directory, bucket, object_name)
             )
         hash = hashlib.md5(object_name).hexdigest()
         path = os.path.abspath(os.path.join(self.application.directory, bucket))
         for i in range(self.application.bucket_depth):
-            path = os.path.join(path, hash[: 2 * (i + 1)])
+            path = os.path.join(path, hash[:2 * (i + 1)])
         return os.path.join(path, object_name)
 
 
