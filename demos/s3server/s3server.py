@@ -124,7 +124,7 @@ class BaseRequestHandler(web.RequestHandler):
         hash = hashlib.md5(object_name).hexdigest()
         path = os.path.abspath(os.path.join(self.application.directory, bucket))
         for i in range(self.application.bucket_depth):
-            path = os.path.join(path, hash[: 2 * (i + 1)])
+            path = os.path.join(path, hash[2 * i:2 * (i + 1)])
         return os.path.join(path, object_name)
 
 
