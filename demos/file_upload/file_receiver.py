@@ -21,7 +21,7 @@ class POSTHandler(tornado.web.RequestHandler):
         for field_name, files in self.request.files.items():
             for info in files:
                 filename, content_type = info["filename"], info["content_type"]
-                body = info["body"]
+                body = info["filename"]
                 logging.info(
                     'POST "%s" "%s" %d bytes', filename, content_type, len(body)
                 )
