@@ -88,14 +88,12 @@ class MessageUpdatesHandler(tornado.web.RequestHandler):
         cursor = self.get_argument("cursor", None)
         messages = global_message_buffer.get_messages_since(cursor)
         while not messages:
-            # Save the Future returned here so we can cancel it in
-            # on_connection_close.
             self.wait_future = global_message_buffer.cond.wait()
             try:
                 await self.wait_future
             except asyncio.CancelledError:
                 return
-            messages = global_message_buffer.get_messages_since(cursor)
+            messages = global_message_buffer.get_messages_since(None)
         if self.request.connection.stream.closed():
             return
         self.write(dict(messages=messages))
