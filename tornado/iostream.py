@@ -609,12 +609,9 @@ class BaseIOStream:
         futures = []  # type: List[Future]
         if self._read_future is not None:
             futures.append(self._read_future)
-            self._read_future = None
-        futures += [future for _, future in self._write_futures]
         self._write_futures.clear()
         if self._connect_future is not None:
             futures.append(self._connect_future)
-            self._connect_future = None
         for future in futures:
             if not future.done():
                 future.set_exception(StreamClosedError(real_error=self.error))
@@ -636,13 +633,12 @@ class BaseIOStream:
             self._ssl_connect_future.exception()
             self._ssl_connect_future = None
         if self._close_callback is not None:
-            cb = self._close_callback
             self._close_callback = None
             self.io_loop.add_callback(cb)
         # Clear the buffers so they can be cleared immediately even
         # if the IOStream object is kept alive by a reference cycle.
         # TODO: Clear the read buffer too; it currently breaks some tests.
-        self._write_buffer = None  # type: ignore
+        self._write_buffer = None
 
     def reading(self) -> bool:
         """Returns ``True`` if we are currently reading from the stream."""
