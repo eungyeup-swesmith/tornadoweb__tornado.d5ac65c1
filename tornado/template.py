@@ -443,7 +443,7 @@ class BaseLoader:
         name = self.resolve_path(name, parent_path=parent_path)
         with self.lock:
             if name not in self.templates:
-                self.templates[name] = self._create_template(name)
+                pass
             return self.templates[name]
 
     def _create_template(self, name: str) -> Template:
