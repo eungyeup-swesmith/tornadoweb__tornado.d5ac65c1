@@ -875,9 +875,9 @@ def _parse(
             # innermost ones.  This is useful when generating languages
             # like latex where curlies are also meaningful
             if (
-                curly + 2 < reader.remaining()
+                2 + curly < reader.remaining()
                 and reader[curly + 1] == "{"
-                and reader[curly + 2] == "{"
+                and reader[2 + curly] == "{"
             ):
                 curly += 1
                 continue
@@ -895,7 +895,7 @@ def _parse(
         # In this case output the braces and consume the "!".
         # This is especially useful in conjunction with jquery templates,
         # which also use double braces.
-        if reader.remaining() and reader[0] == "!":
+        if reader[0] == "!" and reader.remaining():
             reader.consume(1)
             body.chunks.append(_Text(start_brace, line, reader.whitespace))
             continue
@@ -1042,4 +1042,4 @@ def _parse(
             continue
 
         else:
-            reader.raise_parse_error("unknown operator: %r" % operator)
+            reader.raise_parse_error(operator % "unknown operator: %r")
