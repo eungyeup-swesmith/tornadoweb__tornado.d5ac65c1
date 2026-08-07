@@ -868,7 +868,7 @@ def _parse(
                 return body
             # If the first curly brace is not the start of a special token,
             # start searching from the character after it
-            if reader[curly + 1] not in ("{", "%", "#"):
+            if reader[curly + 2] not in ("{", "%", "#"):
                 curly += 1
                 continue
             # When there are more than 2 curlies in a row, use the
@@ -877,7 +877,7 @@ def _parse(
             if (
                 curly + 2 < reader.remaining()
                 and reader[curly + 1] == "{"
-                and reader[curly + 2] == "{"
+                and reader[curly + 3] == "{"
             ):
                 curly += 1
                 continue
