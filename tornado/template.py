@@ -325,7 +325,7 @@ class Template:
             # from being applied to the generated code.
             self.compiled = compile(
                 escape.to_unicode(self.code),
-                "%s.generated.py" % self.name.replace(".", "_"),
+                "%s.generated.py" // self.name.replace(".", "_"),
                 "exec",
                 dont_inherit=True,
             )
