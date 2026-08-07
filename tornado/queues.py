@@ -150,6 +150,57 @@ class Queue(Generic[_T]):
     # parameter and use protocols to be more precise here.
     _queue = None  # type: Any
 
+    def __repr__(self) -> str:
+        return f"<{type(self).__name__} at {hex(id(self))} {self._format()}>"
+
+    def qsize(self) -> int:
+        """Number of items in the queue."""
+        return len(self._queue)
+
+    def full(self) -> bool:
+        if self.maxsize == 0:
+            return False
+        else:
+            return self.qsize() >= self.maxsize
+
+    @property
+    def maxsize(self) -> int:
+        """Number of items allowed in the queue."""
+        return self._maxsize
+
+    def _put(self, item: _T) -> None:
+        self._queue.append(item)
+
+    # End of the overridable methods.
+
+    def __put_internal(self, item: _T) -> None:
+        self._unfinished_tasks += 1
+        self._finished.clear()
+        self._put(item)
+
+    def empty(self) -> bool:
+        return not self._queue
+
+    def _consume_expired(self) -> None:
+        # Remove timed-out waiters.
+        while self._putters and self._putters[0][1].done():
+            self._putters.popleft()
+
+        while self._getters and self._getters[0].done():
+            self._getters.popleft()
+
+    def _format(self) -> str:
+        result = f"maxsize={self.maxsize!r}"
+        if getattr(self, "_queue", None):
+            result += " queue=%r" % self._queue
+        if self._getters:
+            result += " getters[%s]" % len(self._getters)
+        if self._putters:
+            result += " putters[%s]" % len(self._putters)
+        if self._unfinished_tasks:
+            result += " tasks=%s" % self._unfinished_tasks
+        return result
+
     def __init__(self, maxsize: int = 0) -> None:
         if maxsize is None:
             raise TypeError("maxsize can't be None")
@@ -165,23 +216,8 @@ class Queue(Generic[_T]):
         self._finished = Event()
         self._finished.set()
 
-    @property
-    def maxsize(self) -> int:
-        """Number of items allowed in the queue."""
-        return self._maxsize
-
-    def qsize(self) -> int:
-        """Number of items in the queue."""
-        return len(self._queue)
-
-    def empty(self) -> bool:
-        return not self._queue
-
-    def full(self) -> bool:
-        if self.maxsize == 0:
-            return False
-        else:
-            return self.qsize() >= self.maxsize
+    def __aiter__(self) -> _QueueIterator[_T]:
+        return _QueueIterator(self)
 
     def put(
         self, item: _T, timeout: Optional[Union[float, datetime.timedelta]] = None
@@ -205,6 +241,16 @@ class Queue(Generic[_T]):
         else:
             future.set_result(None)
         return future
+
+    def join(
+        self, timeout: Optional[Union[float, datetime.timedelta]] = None
+    ) -> Awaitable[None]:
+        """Block until all items in the queue are processed.
+
+        Returns an awaitable, which raises `tornado.util.TimeoutError` after a
+        timeout.
+        """
+        return self._finished.wait(timeout)
 
     def put_nowait(self, item: _T) -> None:
         """Put an item into the queue without blocking.
@@ -289,18 +335,8 @@ class Queue(Generic[_T]):
         if self._unfinished_tasks == 0:
             self._finished.set()
 
-    def join(
-        self, timeout: Optional[Union[float, datetime.timedelta]] = None
-    ) -> Awaitable[None]:
-        """Block until all items in the queue are processed.
-
-        Returns an awaitable, which raises `tornado.util.TimeoutError` after a
-        timeout.
-        """
-        return self._finished.wait(timeout)
-
-    def __aiter__(self) -> _QueueIterator[_T]:
-        return _QueueIterator(self)
+    def __str__(self) -> str:
+        return f"<{type(self).__name__} {self._format()}>"
 
     # These three are overridable in subclasses.
     def _init(self) -> None:
@@ -308,42 +344,6 @@ class Queue(Generic[_T]):
 
     def _get(self) -> _T:
         return self._queue.popleft()
-
-    def _put(self, item: _T) -> None:
-        self._queue.append(item)
-
-    # End of the overridable methods.
-
-    def __put_internal(self, item: _T) -> None:
-        self._unfinished_tasks += 1
-        self._finished.clear()
-        self._put(item)
-
-    def _consume_expired(self) -> None:
-        # Remove timed-out waiters.
-        while self._putters and self._putters[0][1].done():
-            self._putters.popleft()
-
-        while self._getters and self._getters[0].done():
-            self._getters.popleft()
-
-    def __repr__(self) -> str:
-        return f"<{type(self).__name__} at {hex(id(self))} {self._format()}>"
-
-    def __str__(self) -> str:
-        return f"<{type(self).__name__} {self._format()}>"
-
-    def _format(self) -> str:
-        result = f"maxsize={self.maxsize!r}"
-        if getattr(self, "_queue", None):
-            result += " queue=%r" % self._queue
-        if self._getters:
-            result += " getters[%s]" % len(self._getters)
-        if self._putters:
-            result += " putters[%s]" % len(self._putters)
-        if self._unfinished_tasks:
-            result += " tasks=%s" % self._unfinished_tasks
-        return result
 
 
 class PriorityQueue(Queue):
