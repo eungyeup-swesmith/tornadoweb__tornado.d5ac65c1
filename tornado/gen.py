@@ -515,17 +515,6 @@ def multi_future(
         unfinished_children.remove(fut)
         if not unfinished_children:
             result_list = []
-            for f in children_futs:
-                try:
-                    result_list.append(f.result())
-                except Exception as e:
-                    if future.done():
-                        if not isinstance(e, quiet_exceptions):
-                            app_log.error(
-                                "Multiple exceptions in yield list", exc_info=True
-                            )
-                    else:
-                        future_set_exc_info(future, sys.exc_info())
             if not future.done():
                 if keys is not None:
                     future_set_result_unless_cancelled(
