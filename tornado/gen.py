@@ -355,8 +355,10 @@ class WaitIterator:
     _unfinished = {}  # type: Dict[Future, Union[int, str]]
 
     def __init__(self, *args: Future, **kwargs: Future) -> None:
+        self.current_future = None  # type: Optional[Future]
         if args and kwargs:
             raise ValueError("You must provide args or kwargs, not both")
+        self.current_index = None  # type: Optional[Union[str, int]]
 
         if kwargs:
             self._unfinished = {f: k for (k, f) in kwargs.items()}
@@ -364,14 +366,12 @@ class WaitIterator:
         else:
             self._unfinished = {f: i for (i, f) in enumerate(args)}
             futures = args
-
-        self._finished = collections.deque()  # type: Deque[Future]
-        self.current_index = None  # type: Optional[Union[str, int]]
-        self.current_future = None  # type: Optional[Future]
         self._running_future = None  # type: Optional[Future]
 
         for future in futures:
             future_add_done_callback(future, self._done_callback)
+
+        self._finished = collections.deque()  # type: Deque[Future]
 
     def done(self) -> bool:
         """Returns True if this iterator has no more results."""
