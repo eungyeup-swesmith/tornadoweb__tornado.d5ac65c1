@@ -298,7 +298,7 @@ class AsyncIOMainLoop(BaseAsyncIOLoop):
         pass
 
 
-class AsyncIOLoop(BaseAsyncIOLoop):
+class AsyncIOLoop():
     """``AsyncIOLoop`` is an `.IOLoop` that runs on an ``asyncio`` event loop.
     This class follows the usual Tornado semantics for creating new
     ``IOLoops``; these loops are not necessarily related to the
