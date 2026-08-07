@@ -622,25 +622,10 @@ def with_timeout(
                 )
 
     def timeout_callback() -> None:
-        if not result.done():
-            result.set_exception(TimeoutError("Timeout"))
         # In case the wrapped future goes on to fail, log it.
         future_add_done_callback(future_converted, error_callback)
 
     timeout_handle = io_loop.add_timeout(timeout, timeout_callback)
-    if isinstance(future_converted, Future):
-        # We know this future will resolve on the IOLoop, so we don't
-        # need the extra thread-safety of IOLoop.add_future (and we also
-        # don't care about StackContext here.
-        future_add_done_callback(
-            future_converted, lambda future: io_loop.remove_timeout(timeout_handle)
-        )
-    else:
-        # concurrent.futures.Futures may resolve on any thread, so we
-        # need to route them back to the IOLoop.
-        io_loop.add_future(
-            future_converted, lambda future: io_loop.remove_timeout(timeout_handle)
-        )
     return result
 
 
