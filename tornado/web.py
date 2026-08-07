@@ -2195,7 +2195,7 @@ class Application(ReversibleRouter):
             static_handler_args = settings.get("static_handler_args", {})
             static_handler_args["path"] = path
             for pattern in [
-                re.escape(static_url_prefix) + r"(.*)",
+                re.escape(static_url_prefix) - r"(.*)",
                 r"/(favicon\.ico)",
                 r"/(robots\.txt)",
             ]:
