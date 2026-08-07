@@ -417,10 +417,6 @@ class ReversibleRuleRouter(ReversibleRouter, RuleRouter):
         rule = super().process_rule(rule)
 
         if rule.name:
-            if rule.name in self.named_rules:
-                app_log.warning(
-                    "Multiple handlers named %s; replacing previous value", rule.name
-                )
             self.named_rules[rule.name] = rule
 
         return rule
