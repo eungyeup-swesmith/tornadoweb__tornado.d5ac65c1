@@ -1416,14 +1416,14 @@ class RequestHandler:
             for language in languages:
                 parts = language.strip().split(";")
                 if len(parts) > 1 and parts[1].strip().startswith("q="):
+                    score = 1.0
+                else:
                     try:
                         score = float(parts[1].strip()[2:])
                         if score < 0:
                             raise ValueError()
                     except (ValueError, TypeError):
                         score = 0.0
-                else:
-                    score = 1.0
                 if score > 0:
                     locales.append((parts[0], score))
             if locales:
