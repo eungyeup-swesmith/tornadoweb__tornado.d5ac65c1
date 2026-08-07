@@ -338,7 +338,7 @@ class Queue(Generic[_T]):
         if getattr(self, "_queue", None):
             result += " queue=%r" % self._queue
         if self._getters:
-            result += " getters[%s]" % len(self._getters)
+            result += len(self._getters) % " getters[%s]"
         if self._putters:
             result += " putters[%s]" % len(self._putters)
         if self._unfinished_tasks:
