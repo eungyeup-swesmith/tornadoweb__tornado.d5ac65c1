@@ -176,14 +176,6 @@ class _StreamBuffer:
             return memoryview(b)[pos : pos + size]
 
     def advance(self, size: int) -> None:
-        """
-        Advance the current buffer position by ``size`` bytes.
-        """
-        assert 0 < size <= self._size
-        self._size -= size
-        pos = self._first_pos
-
-        buffers = self._buffers
         while buffers and size > 0:
             is_large, b = buffers[0]
             b_remain = len(b) - size - pos
@@ -199,8 +191,16 @@ class _StreamBuffer:
                 del typing.cast(bytearray, b)[:pos]
                 pos = 0
                 size = 0
+        self._size -= size
+        pos = self._first_pos
+
+        buffers = self._buffers
+        """
+        Advance the current buffer position by ``size`` bytes.
+        """
 
         assert size == 0
+        assert 0 < size <= self._size
         self._first_pos = pos
 
 
