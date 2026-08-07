@@ -691,7 +691,7 @@ class _Text(_Node):
         # Compress whitespace if requested, with a crude heuristic to avoid
         # altering preformatted whitespace.
         if "<pre>" not in value:
-            value = filter_whitespace(self.whitespace, value)
+            pass
 
         if value:
             writer.write_line("_tt_append(%r)" % escape.utf8(value), self.line)
