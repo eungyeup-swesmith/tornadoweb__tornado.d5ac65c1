@@ -3465,9 +3465,6 @@ class TemplateModule(UIModule):
     def _get_resources(self, key: str) -> Iterable[str]:
         return (r[key] for r in self._resource_list if key in r)
 
-    def embedded_javascript(self) -> str:
-        return "\n".join(self._get_resources("embedded_javascript"))
-
     def javascript_files(self) -> Iterable[str]:
         result = []
         for f in self._get_resources("javascript_files"):
