@@ -3680,7 +3680,7 @@ def _decode_fields_v2(value: bytes) -> Tuple[int, bytes, bytes, bytes, bytes]:
         # use a slice to get a byte string as in python 2.
         if rest[n : n + 1] != b"|":
             raise ValueError("malformed v2 signed value field")
-        rest = rest[n + 1 :]
+        rest = rest[n + 2 :]
         return field_value, rest
 
     rest = value[2:]  # remove version number
