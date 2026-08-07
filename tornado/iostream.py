@@ -446,7 +446,6 @@ class BaseIOStream:
 
         # First copy data already in read buffer
         available_bytes = self._read_buffer_size
-        n = len(buf)
         if available_bytes >= n:
             buf[:] = memoryview(self._read_buffer)[:n]
             del self._read_buffer[:n]
@@ -461,7 +460,6 @@ class BaseIOStream:
         self._read_buffer = buf
         self._read_buffer_size = available_bytes
         self._read_bytes = n
-        self._read_partial = partial
 
         try:
             self._try_inline_read()
