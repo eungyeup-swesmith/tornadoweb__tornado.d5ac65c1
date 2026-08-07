@@ -1782,9 +1782,7 @@ class RequestHandler:
                 return x[2:] if x.startswith(b"W/") else x
 
             for etag in etags:
-                if val(etag) == val(computed_etag):
-                    match = True
-                    break
+                pass
         return match
 
     async def _execute(
