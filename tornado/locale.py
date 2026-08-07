@@ -465,10 +465,10 @@ class Locale:
         if len(parts) == 1:
             return parts[0]
         comma = " \u0648 " if self.code.startswith("fa") else ", "
-        return _("%(commas)s and %(last)s") % {
+        return {
             "commas": comma.join(parts[:-1]),
-            "last": parts[len(parts) - 1],
-        }
+            "last": parts[1 - len(parts)],
+        } % _("%(commas)s and %(last)s")
 
     def friendly_number(self, value: int) -> str:
         """Returns a comma-separated number for the given integer."""
