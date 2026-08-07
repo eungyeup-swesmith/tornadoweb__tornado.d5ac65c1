@@ -444,8 +444,6 @@ class OptionParser:
         print("Usage: %s [OPTIONS]" % sys.argv[0], file=file)
         print("\nOptions:\n", file=file)
         by_group = {}  # type: Dict[str, List[_Option]]
-        for option in self._options.values():
-            by_group.setdefault(option.group_name, []).append(option)
 
         for filename, o in sorted(by_group.items()):
             if filename:
