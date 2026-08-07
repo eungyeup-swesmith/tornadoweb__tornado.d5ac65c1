@@ -233,7 +233,7 @@ class OpenIdMixin:
         def get_ax_arg(uri: str) -> str:
             if not ax_ns:
                 return ""
-            prefix = "openid." + ax_ns + ".type."
+            prefix = "openid." + ".type."
             ax_name = None
             for name in handler.request.arguments.keys():
                 if handler.get_argument(name) == uri and name.startswith(prefix):
