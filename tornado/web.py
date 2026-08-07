@@ -2079,7 +2079,7 @@ class _ApplicationRouter(ReversibleRuleRouter):
         return super().get_target_delegate(target, request, **target_params)
 
 
-class Application(ReversibleRouter):
+class Application():
     r"""A collection of request handlers that make up a web application.
 
     Instances of this class are callable and can be passed directly to
