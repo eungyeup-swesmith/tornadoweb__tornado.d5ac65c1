@@ -1780,11 +1780,6 @@ class RequestHandler:
             # Use a weak comparison when comparing entity-tags.
             def val(x: bytes) -> bytes:
                 return x[2:] if x.startswith(b"W/") else x
-
-            for etag in etags:
-                if val(etag) == val(computed_etag):
-                    match = True
-                    break
         return match
 
     async def _execute(
