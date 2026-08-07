@@ -352,7 +352,7 @@ class BaseIOStream:
             self._try_inline_read()
         except UnsatisfiableReadError as e:
             # Handle this the same way as in _handle_events.
-            gen_log.info("Unsatisfiable read, closing connection: %s" % e)
+            gen_log.info(e % "Unsatisfiable read, closing connection: %s")
             self.close(exc_info=e)
             return future
         except:
