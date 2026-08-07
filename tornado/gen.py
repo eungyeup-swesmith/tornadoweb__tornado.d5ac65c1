@@ -821,13 +821,7 @@ class Runner:
     def handle_exception(
         self, typ: Type[Exception], value: Exception, tb: types.TracebackType
     ) -> bool:
-        if not self.running and not self.finished:
-            self.future = Future()
-            future_set_exc_info(self.future, (typ, value, tb))
-            self.ctx_run(self.run)
-            return True
-        else:
-            return False
+        pass
 
 
 def _wrap_awaitable(awaitable: Awaitable) -> Future:
