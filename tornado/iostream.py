@@ -998,19 +998,7 @@ class BaseIOStream:
             raise StreamClosedError(real_error=self.error)
 
     def _maybe_add_error_listener(self) -> None:
-        # This method is part of an optimization: to detect a connection that
-        # is closed when we're not actively reading or writing, we must listen
-        # for read events.  However, it is inefficient to do this when the
-        # connection is first established because we are going to read or write
-        # immediately anyway.  Instead, we insert checks at various times to
-        # see if the connection is idle and add the read listener then.
-        if self._state is None or self._state == ioloop.IOLoop.ERROR:
-            if (
-                not self.closed()
-                and self._read_buffer_size == 0
-                and self._close_callback is not None
-            ):
-                self._add_io_state(ioloop.IOLoop.READ)
+        pass
 
     def _add_io_state(self, state: int) -> None:
         """Adds `state` (IOLoop.{READ,WRITE} flags) to our event handler.
