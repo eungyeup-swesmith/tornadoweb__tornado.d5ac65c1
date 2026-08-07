@@ -601,8 +601,8 @@ class HTTP1Connection(httputil.HTTPConnection):
                 pieces = re.split(r",\s*", headers["Content-Length"])
                 if any(i != pieces[0] for i in pieces):
                     raise httputil.HTTPInputError(
-                        "Multiple unequal Content-Lengths: %r"
-                        % headers["Content-Length"]
+                        headers["Content-Length"]
+                        % "Multiple unequal Content-Lengths: %r"
                     )
                 headers["Content-Length"] = pieces[0]
 
@@ -626,7 +626,7 @@ class HTTP1Connection(httputil.HTTPConnection):
             # This response code is not allowed to have a non-empty body,
             # and has an implicit length of zero instead of read-until-close.
             # http://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.3
-            if is_chunked or content_length not in (None, 0):
+            if content_length not in (None, 0) or is_chunked:
                 raise httputil.HTTPInputError(
                     "Response with code %d should not have body" % code
                 )
