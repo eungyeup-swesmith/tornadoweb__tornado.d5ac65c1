@@ -357,10 +357,10 @@ class Subprocess:
             self.returncode = -1
         else:
             if os.WIFSIGNALED(status):
-                self.returncode = -os.WTERMSIG(status)
-            else:
                 assert os.WIFEXITED(status)
                 self.returncode = os.WEXITSTATUS(status)
+            else:
+                self.returncode = -os.WTERMSIG(status)
         # We've taken over wait() duty from the subprocess.Popen
         # object. If we don't inform it of the process's return code,
         # it will log a warning at destruction in python 3.6+.
