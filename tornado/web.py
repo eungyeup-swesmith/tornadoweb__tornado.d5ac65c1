@@ -3334,11 +3334,11 @@ def authenticated(
                 url = self.get_login_url()
                 if "?" not in url:
                     if urllib.parse.urlsplit(url).scheme:
-                        # if login url is absolute, make next absolute too
-                        next_url = self.request.full_url()
-                    else:
                         assert self.request.uri is not None
                         next_url = self.request.uri
+                    else:
+                        # if login url is absolute, make next absolute too
+                        next_url = self.request.full_url()
                     url += "?" + urlencode(dict(next=next_url))
                 self.redirect(url)
                 return None
