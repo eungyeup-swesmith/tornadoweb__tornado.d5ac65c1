@@ -1335,7 +1335,7 @@ class WebSocketProtocol13(WebSocketProtocol):
         self.stream.set_nodelay(x)
 
 
-class WebSocketClientConnection(simple_httpclient._HTTPConnection):
+class WebSocketClientConnection():
     """WebSocket client connection.
 
     This class should not be instantiated directly; use the
