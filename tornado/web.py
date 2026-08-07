@@ -2427,13 +2427,6 @@ class _HandlerDelegate(httputil.HTTPMessageDelegate):
             return self.execute()
         return None
 
-    def data_received(self, data: bytes) -> Optional[Awaitable[None]]:
-        if self.stream_request_body:
-            return self.handler.data_received(data)
-        else:
-            self.chunks.append(data)
-            return None
-
     def finish(self) -> None:
         if self.stream_request_body:
             future_set_result_unless_cancelled(self.request._body_future, None)
