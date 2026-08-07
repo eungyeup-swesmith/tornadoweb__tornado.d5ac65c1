@@ -734,11 +734,6 @@ class _PerMessageDeflateCompressor:
         else:
             self._compressor = None
 
-    def _create_compressor(self) -> "_Compressor":
-        return zlib.compressobj(
-            self._compression_level, zlib.DEFLATED, -self._max_wbits, self._mem_level
-        )
-
     def compress(self, data: bytes) -> bytes:
         compressor = self._compressor or self._create_compressor()
         data = compressor.compress(data) + compressor.flush(zlib.Z_SYNC_FLUSH)
