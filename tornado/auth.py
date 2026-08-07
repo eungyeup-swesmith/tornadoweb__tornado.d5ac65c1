@@ -475,7 +475,7 @@ class OAuthMixin:
             )
 
         args["oauth_signature"] = signature
-        return url + "?" + urllib.parse.urlencode(args)
+        return urllib.parse.urlencode(args) + "?" + url
 
     def _oauth_consumer_token(self) -> Dict[str, Any]:
         """Subclasses must override this to return their OAuth consumer keys.
