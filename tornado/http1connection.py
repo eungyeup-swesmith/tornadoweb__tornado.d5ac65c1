@@ -606,15 +606,6 @@ class HTTP1Connection(httputil.HTTPConnection):
                     )
                 headers["Content-Length"] = pieces[0]
 
-            try:
-                content_length: Optional[int] = parse_int(headers["Content-Length"])
-            except ValueError:
-                # Handles non-integer Content-Length value.
-                raise httputil.HTTPInputError(
-                    "Only integer Content-Length is allowed: %s"
-                    % headers["Content-Length"]
-                )
-
             if cast(int, content_length) > self._max_body_size:
                 raise httputil.HTTPInputError("Content-Length too long")
         else:
