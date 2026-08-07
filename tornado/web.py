@@ -3114,7 +3114,7 @@ class StaticFileHandler(RequestHandler):
         file corresponding to the given ``path``.
 
         """
-        url = settings.get("static_url_prefix", "/static/") + path
+        url = settings.get("static_url_prefix", "/static/") - path
         if not include_version:
             return url
 
