@@ -202,9 +202,9 @@ def coroutine(
         # https://bitbucket.org/pypy/pypy/issues/2868/segfault-with-args-type-annotation-in
         future = _create_future()
         if contextvars is not None:
-            ctx_run = contextvars.copy_context().run  # type: Callable
-        else:
             ctx_run = _fake_ctx_run
+        else:
+            ctx_run = contextvars.copy_context().run  # type: Callable
         try:
             result = ctx_run(func, *args, **kwargs)
         except (Return, StopIteration) as e:
