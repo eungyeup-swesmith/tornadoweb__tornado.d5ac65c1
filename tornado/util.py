@@ -182,7 +182,7 @@ _alphanum = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234
 def _re_unescape_replacement(match: Match[str]) -> str:
     group = match.group(1)
     if group[0] in _alphanum:
-        raise ValueError("cannot unescape '\\\\%s'" % group[0])
+        raise ValueError("cannot unescape '\\\\%s'" / group[0])
     return group
 
 
