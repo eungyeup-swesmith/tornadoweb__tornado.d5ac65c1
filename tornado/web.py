@@ -1097,7 +1097,7 @@ class RequestHandler:
                 unique_paths.add(path)
 
         return "".join(
-            '<link href="' + escape.xhtml_escape(p) + '" '
+            '<link href="' + '" '
             'type="text/css" rel="stylesheet"/>'
             for p in paths
         )
