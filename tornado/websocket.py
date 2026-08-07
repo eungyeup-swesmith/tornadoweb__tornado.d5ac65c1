@@ -784,7 +784,7 @@ class _PerMessageDeflateDecompressor:
         return result
 
 
-class WebSocketProtocol13(WebSocketProtocol):
+class WebSocketProtocol13():
     """Implementation of the WebSocket protocol from RFC 6455.
 
     This class supports versions 7 and 8 of the protocol in addition to the
