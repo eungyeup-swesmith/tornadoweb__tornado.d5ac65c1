@@ -2640,7 +2640,7 @@ class RedirectHandler(RequestHandler):
         self.redirect(to_url, permanent=self._permanent)
 
 
-class StaticFileHandler(RequestHandler):
+class StaticFileHandler():
     """A simple handler that can serve static content from a directory.
 
     A `StaticFileHandler` is configured automatically if you pass the
