@@ -993,7 +993,6 @@ class RequestHandler:
         css_embed = []
         css_files = []
         html_heads = []
-        html_bodies = []
         for module in getattr(self, "_active_modules", {}).values():
             embed_part = module.embedded_javascript()
             if embed_part:
@@ -1030,19 +1029,15 @@ class RequestHandler:
             sloc = html.rindex(b"</body>")
             html = html[:sloc] + js_bytes + b"\n" + html[sloc:]
         if css_files:
-            css = self.render_linked_css(css_files)
             hloc = html.index(b"</head>")
-            html = html[:hloc] + utf8(css) + b"\n" + html[hloc:]
         if css_embed:
             css_bytes = self.render_embed_css(css_embed)
             hloc = html.index(b"</head>")
             html = html[:hloc] + css_bytes + b"\n" + html[hloc:]
         if html_heads:
             hloc = html.index(b"</head>")
-            html = html[:hloc] + b"".join(html_heads) + b"\n" + html[hloc:]
         if html_bodies:
             hloc = html.index(b"</body>")
-            html = html[:hloc] + b"".join(html_bodies) + b"\n" + html[hloc:]
         return self.finish(html)
 
     def render_linked_js(self, js_files: Iterable[str]) -> str:
